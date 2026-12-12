@@ -88,7 +88,7 @@
         if (messageContainer.childElementCount == 0)
             return
 
-        let resultCount = messageContainer.childElementCount;
+        let resultCount = totalResults;
         let terms = $('messageSearch').value.split(" ").map(e => e.toLowerCase());
 
         for (let i = 0; i < terms.length; i++) { // Allows searching of multi-word phrases
@@ -99,16 +99,14 @@
         if (terms == false) { // Turns everything on if there's nothing in the search box
             for (let i = 0; i < messageContainer.childElementCount; i++)
                 messages[i].style.display = "block";
-            $('resultCount').textContent = "Result Count: " + totalResults;
+            $('resultCount').textContent = "Result Count: " + resultCount;
         }
 
         else {
             for (let i = 0; i < messageContainer.childElementCount; i++) {
                 messages[i].style.display = "block";
-                if (messages[i].nodeName != "P") { // Ignore the horizontal lines
-                    resultCount -= 1;
+                if (messages[i].nodeName != "P") // Ignore the horizontal lines
                     continue;
-                }
                 terms.forEach(term => {
                     if (!term)
                         return;
