@@ -122,7 +122,7 @@
         }
     }
 
-    $('importFile').onchange = e => { importJSON(e.target.files[0]); };
-    //$('messageSearch').oninput = refreshMessageBody;
+    //$('importFile').onchange = e => { importJSON(e.target.files[0]); };
+    $('messageSearch').oninput = refreshMessageBody;
 
 })(document);
