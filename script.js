@@ -107,17 +107,18 @@
                 messages[i].style.display = "block";
                 if (messages[i].nodeName != "P") // Ignore the horizontal lines
                     continue;
-                terms.forEach(term => {
+                for (let i = 0; i < terms.length; i++) {
+                    let term = terms[i];
                     if (!term)
-                        return;
+                        break;
                     if (!messages[i].textContent.toLowerCase().includes(term)) { // Disable a message if there's any term searched that's not in it
                         resultCount -= 1;
                         messages[i].style.display = "none";
                         if (i > 0)
                             messages[i - 1].style.display = "none"; // Also removes the horizontal line
-                        return;
+                        break;
                     }
-                });
+                }
             }
             $('resultCount').textContent = "Result Count: " + resultCount;
         }
