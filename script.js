@@ -3,7 +3,7 @@
     const messageContainer = $('messageContainer');
     let totalResults = 0;
 
-    /*function importJSON(file) {
+    /* function importJSON(file) {
         let saferFile = []; // Converts the big file into just the message content for now
 
         const reader = new FileReader();
@@ -61,7 +61,7 @@
 
         reader.onerror = () => alert('Unable to read this file');
         reader.readAsText(file);
-    }*/
+    } */
 
 
     async function readJSON() {
@@ -107,10 +107,8 @@
                 messages[i].style.display = "block";
                 if (messages[i].nodeName != "P") // Ignore the horizontal lines
                     continue;
-                for (let i = 0; i < terms.length; i++) {
-                    let term = terms[i];
-                    if (!term)
-                        break;
+                for (let j = 0; j < terms.length; j++) {
+                    let term = terms[j];
                     if (!messages[i].textContent.toLowerCase().includes(term)) { // Disable a message if there's any term searched that's not in it
                         resultCount -= 1;
                         messages[i].style.display = "none";
@@ -124,7 +122,7 @@
         }
     }
 
-    //$('importFile').onchange = e => { importJSON(e.target.files[0]); };
-    $('messageSearch').oninput = refreshMessageBody;
+    $('importFile').onchange = e => { importJSON(e.target.files[0]); };
+    //$('messageSearch').oninput = refreshMessageBody;
 
 })(document);
