@@ -75,7 +75,7 @@
             newMessage.style.color = "white"
             messageContainer.appendChild(newMessage);
             messageContainer.appendChild(document.createElement('hr'))
-            resultCount += 1;
+            totalResults += 1;
         });
 
         $('resultCount').textContent = "Result Count: " + totalResults;
