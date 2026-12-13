@@ -85,9 +85,11 @@
 
         $('resultCount').textContent = "Result Count: " + totalResults;
         const params = new URLSearchParams(window.location.search)
-        console.log(params.get("terms"));
-        searchedTerms = params.get("terms").split(" ");
-        console.log(searchedTerms);
+        if (params) {
+            searchedTerms = params.get("terms").split(" ");
+            $('messageSearch').value = params.get("terms");
+            refreshMessageBody();
+        }
     }
 
     readJSON();
