@@ -104,7 +104,7 @@
 
         const url = new URL(window.location.href);
         url.searchParams.delete("terms");
-        unfilteredTermList = [];
+        let unfilteredTermList = [];
 
         for (let i = 0; i < terms.length; i++) { // Allows searching of multi-word phrases
             if (terms[i].replaceAll("_", " ") == false) {
