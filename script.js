@@ -84,7 +84,9 @@
         });
 
         $('resultCount').textContent = "Result Count: " + totalResults;
-        console.log(window.location.search);
+        const params = new URLSearchParams(window.location.search)
+        searchedTerms = params.get("terms").split("&");
+        console.log(searchedTerms)
     }
 
     readJSON();
