@@ -102,13 +102,20 @@
         let resultCount = totalResults;
         terms = $('messageSearch').value.split(" ").map(e => e.toLowerCase());
 
+        const url = new URL(window.location.href);
+        url.searchParams.delete("terms");
+
         for (let i = 0; i < terms.length; i++) { // Allows searching of multi-word phrases
-            terms[i] = terms[i].replaceAll("_", " ");
-            if (terms[i] == false) {
+            if (terms[i].replaceAll("_", " ") == false) {
                 terms.splice(i, 1);
                 i--;
+                continue;
             }
+            url.searchParams.apppend("terms", terms[i]);
+            terms[i] = terms[i].replaceAll("_", " ");
         }
+
+        window.history.pushState({}, '', url);
 
         let messages = messageContainer.children;
         highlightRanges = [];
@@ -120,6 +127,8 @@
             for (let i = 0; i < messageContainer.childElementCount; i++)
                 messages[i].style.display = "block"
             $('resultCount').textContent = "Result Count: " + resultCount;
+
+            window.history.pushState({}, '', url);
         }
 
         else {
