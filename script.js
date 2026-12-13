@@ -3,10 +3,11 @@
     const messageContainer = $('messageContainer');
     let totalResults = 0;
     let terms = [];
+    let highlight = new Highlight();
     let highlightRanges = [];
     let highlightedMessages = new Set();
 
-    /*function importJSON(file) {
+    function importJSON(file) {
         let saferFile = []; // Converts the big file into just the message content for now
 
         const reader = new FileReader();
@@ -38,6 +39,7 @@
                     newMessage.style.color = "white";
                     messageContainer.appendChild(newMessage);
                     messageContainer.appendChild(document.createElement('hr'));
+                    observer.observe(newMessage);
                     saferFile.push({ 'content': rawText });
                     totalResults += 1;
                 });
@@ -64,8 +66,7 @@
 
         reader.onerror = () => alert('Unable to read this file');
         reader.readAsText(file);
-    }*/
-
+    }
 
     async function readJSON() {
         const response = await fetch('Channel Export.json');
@@ -86,7 +87,7 @@
 
     readJSON();
 
-    function refreshMessageBody() {
+    /*function refreshMessageBody() {
         if (messageContainer.childElementCount == 0)
             return
 
@@ -103,6 +104,7 @@
 
         let messages = messageContainer.children;
         highlightRanges = [];
+        highlight.clear();
         highlightedMessages.clear();
         CSS.highlights.delete("term-highlight");
 
@@ -143,43 +145,46 @@
 
         for (const message of messages) {
             if (message.nodeName == "P") {
-                observer.unobserve(message);
-                observer.observe(message);
+                const rect = message.getBoundingClientRect();
+                if (rect.bottom > 0 && rect.top < window.innerHeight && $('showHighlight').checked && !highlightedMessages.has(message)) {
+                    highlightTerms(message);
+                }
             }
         }
-    }
+    }*/
 
     function highlightTerms(message) {
         // Highlight all instances of the term in the message
         let textNode = message.firstChild;
+        let messageText = message.textContent.toLowerCase()
         for (let i = 0; i < terms.length; i++) {
             let searchIndex = 0;
             let term = terms[i];
 
             while (true) {
-                let termIndex = message.textContent.toLowerCase().indexOf(term, searchIndex);
+                let termIndex = messageText.indexOf(term, searchIndex);
                 if (termIndex == -1)
                     break;
 
                 let range = document.createRange();
                 range.setStart(textNode, termIndex);
                 range.setEnd(textNode, termIndex + term.length);
-                highlightRanges.push(range);
+                highlight.add(range);
 
                 searchIndex = termIndex + term.length;
             }
         }
         highlightedMessages.add(message);
-        let highlight = new Highlight(...highlightRanges);
-        CSS.highlights.set("term-highlight", highlight)
+        CSS.highlights.set("term-highlight", highlight);
     }
 
     //$('importFile').onchange = e => { importJSON(e.target.files[0]); };
     $('messageSearch').oninput = refreshMessageBody;
+    $('showHighlight').onchange = refreshMessageBody;
 
     let observer = new IntersectionObserver((entries) => { // Only highlight on-screen messages for performance
         entries.forEach(entry => {
-            if (entry.isIntersecting && terms != false && !highlightedMessages.has(entry)) {
+            if (entry.isIntersecting && terms != false && !highlightedMessages.has(entry) && $('showHighlight').checked) {
                 highlightTerms(entry.target);
             }
         });
