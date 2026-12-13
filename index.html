@@ -18,7 +18,7 @@
   </header>
 
   <p style="color: white;">
-    <!-- <input accept=".json,application/json" id="importFile" type="file" /> -->
+    <input accept=".json,application/json" id="importFile" type="file" hidden />
     <b> Last updated: Dec. 12th 2026 5:19 PM EST </b>
   </p>
 
@@ -28,6 +28,8 @@
     <input id="messageSearch" placeholder="Enter terms" style="position: relative;" />
     <input checked="true" type="checkbox" id="showHighlight">
     <span style="color: white;"> Show highlight </span>
+    <input checked="true" type="checkbox" id="searchFullWords">
+    <span style="color: white;"> Only search for full words </span>
   </div>
 
   <div id="messageContainer">

@@ -7,7 +7,7 @@
     let highlightRanges = [];
     let highlightedMessages = new Set();
 
-    /*function importJSON(file) {
+    function importJSON(file) {
         let saferFile = []; // Converts the big file into just the message content for now
 
         const reader = new FileReader();
@@ -66,7 +66,7 @@
 
         reader.onerror = () => alert('Unable to read this file');
         reader.readAsText(file);
-    }*/
+    }
 
     async function readJSON() {
         const response = await fetch('Channel Export.json');
@@ -84,6 +84,7 @@
         });
 
         $('resultCount').textContent = "Result Count: " + totalResults;
+        console.log(window.location.search);
     }
 
     readJSON();
@@ -179,7 +180,7 @@
         CSS.highlights.set("term-highlight", highlight);
     }
 
-    //$('importFile').onchange = e => { importJSON(e.target.files[0]); };
+    $('importFile').onchange = e => { importJSON(e.target.files[0]); };
     $('messageSearch').oninput = refreshMessageBody;
     $('showHighlight').onchange = refreshMessageBody;
 
