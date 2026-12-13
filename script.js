@@ -58,6 +58,7 @@
                 }
 
                 $('resultCount').textContent = "Result Count: " + totalResults;
+                refreshMessageBody();
             }
             catch (err) {
                 alert('Improperly formatted file: ' + err.message);
@@ -106,7 +107,7 @@
         url.searchParams.delete("terms");
         let unfilteredTermList = [];
 
-        for (let i = 0; i < terms.length; i++) { // Allows searching of multi-word phrases
+        for (let i = 0; i < terms.length; i++) { // Allows searching of multi-word phrases and gets rid of bad terms
             if (terms[i].replaceAll("_", " ") == false) {
                 terms.splice(i, 1);
                 i--;
@@ -129,8 +130,6 @@
             for (let i = 0; i < messageContainer.childElementCount; i++)
                 messages[i].style.display = "block"
             $('resultCount').textContent = "Result Count: " + resultCount;
-
-            window.history.pushState({}, '', url);
         }
 
         else {
@@ -142,6 +141,9 @@
                     continue;
 
                 let messageText = message.textContent.toLowerCase();
+                if ($("searchFullWords").checked) {
+                    messageText = messageText.split(/[,;:.()*\[\]\-\s]+/)
+                }
 
                 for (let j = 0; j < terms.length; j++) {
                     let term = terms[j];
@@ -175,22 +177,34 @@
     function highlightTerms(message) {
         // Highlight all instances of the term in the message
         let textNode = message.firstChild;
-        let messageText = message.textContent.toLowerCase()
+        let messageText = message.textContent.toLowerCase();
+        let filteredMessageText = messageText.replace(/[,;:.()*\[\]\-\s]+/g, " ");
+
         for (let i = 0; i < terms.length; i++) {
             let searchIndex = 0;
             let term = terms[i];
-
+            let messageFilterDisp = 0; // Tracks the character difference between the raw message text and the filtered one
             while (true) {
-                let termIndex = messageText.indexOf(term, searchIndex);
-                if (termIndex == -1)
+                let filteredTermIndex = filteredMessageText.indexOf(term, searchIndex);
+                let messageTermIndex = messageText.indexOf(term, searchIndex + messageFilterDisp);
+                messageFilterDisp = messageTermIndex - filteredTermIndex;
+
+                if (filteredTermIndex == -1)
                     break;
 
+                if ($("searchFullWords").checked) {
+                    if ((filteredTermIndex != 0 && filteredMessageText.charAt(filteredTermIndex - 1) != " ") || (filteredTermIndex != messageText.length - term.length && filteredMessageText.charAt(filteredTermIndex + term.length) != " ")) {
+                        searchIndex = filteredTermIndex + term.length;
+                        continue;
+                    }
+                }
+
                 let range = document.createRange();
-                range.setStart(textNode, termIndex);
-                range.setEnd(textNode, termIndex + term.length);
+                range.setStart(textNode, messageTermIndex);
+                range.setEnd(textNode, messageTermIndex + term.length);
                 highlight.add(range);
 
-                searchIndex = termIndex + term.length;
+                searchIndex = filteredTermIndex + term.length;
             }
         }
         highlightedMessages.add(message);
@@ -200,6 +214,7 @@
     $('importFile').onchange = e => { importJSON(e.target.files[0]); };
     $('messageSearch').oninput = refreshMessageBody;
     $('showHighlight').onchange = refreshMessageBody;
+    $('searchFullWords').onchange = refreshMessageBody;
 
     let observer = new IntersectionObserver((entries) => { // Only highlight on-screen messages for performance
         entries.forEach(entry => {
