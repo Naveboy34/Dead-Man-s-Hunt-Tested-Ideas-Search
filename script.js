@@ -4,10 +4,10 @@
     let totalResults = 0;
     let terms = [];
     let highlight = new Highlight();
-    let highlightRanges = [];
     let highlightedMessages = new Set();
 
     function importJSON(file) {
+        totalResults = 0;
         let saferFile = []; // Converts the big file into just the message content for now
 
         const reader = new FileReader();
@@ -121,7 +121,6 @@
         window.history.pushState({}, '', url);
 
         let messages = messageContainer.children;
-        highlightRanges = [];
         highlight.clear();
         highlightedMessages.clear();
         CSS.highlights.delete("term-highlight");
