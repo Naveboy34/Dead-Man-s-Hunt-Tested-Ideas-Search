@@ -112,7 +112,7 @@
                 i--;
                 continue;
             }
-            unfilteredTermList.append(terms[i]);
+            unfilteredTermList.push(terms[i]);
             terms[i] = terms[i].replaceAll("_", " ");
         }
 
