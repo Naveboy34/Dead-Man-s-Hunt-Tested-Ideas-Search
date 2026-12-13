@@ -111,7 +111,7 @@
                 i--;
                 continue;
             }
-            url.searchParams.apppend("terms", terms[i]);
+            url.searchParams.append("terms", terms[i]);
             terms[i] = terms[i].replaceAll("_", " ");
         }
 
