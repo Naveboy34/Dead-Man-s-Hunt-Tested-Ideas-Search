@@ -104,6 +104,7 @@
 
         const url = new URL(window.location.href);
         url.searchParams.delete("terms");
+        unfilteredTermList = [];
 
         for (let i = 0; i < terms.length; i++) { // Allows searching of multi-word phrases
             if (terms[i].replaceAll("_", " ") == false) {
@@ -111,10 +112,11 @@
                 i--;
                 continue;
             }
-            url.searchParams.append("terms", terms[i]);
+            unfilteredTermList.append(terms[i]);
             terms[i] = terms[i].replaceAll("_", " ");
         }
 
+        url.searchParams.append("terms", unfilteredTermList.join(" "));
         window.history.pushState({}, '', url);
 
         let messages = messageContainer.children;
