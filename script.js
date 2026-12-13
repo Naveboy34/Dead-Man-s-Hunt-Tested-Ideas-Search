@@ -85,7 +85,7 @@
 
         $('resultCount').textContent = "Result Count: " + totalResults;
         const params = new URLSearchParams(window.location.search)
-        searchedTerms = params.get("terms").split("&");
+        searchedTerms = params.get("terms").split("+");
         console.log(searchedTerms)
     }
 
