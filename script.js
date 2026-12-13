@@ -58,6 +58,16 @@
                 }
 
                 $('resultCount').textContent = "Result Count: " + totalResults;
+
+                const params = new URLSearchParams(window.location.search)
+                if (params != false) {
+                    if (params.get("terms")) {
+                        searchedTerms = params.get("terms").split(" ");
+                        $('messageSearch').value = params.get("terms");
+                    }
+                    $('showHighlight').checked = params.get("highlight");
+                    $('searchFullWords').checked = params.get("fullwords");
+                }
                 refreshMessageBody();
             }
             catch (err) {
@@ -88,10 +98,14 @@
 
         const params = new URLSearchParams(window.location.search)
         if (params != false) {
-            searchedTerms = params.get("terms").split(" ");
-            $('messageSearch').value = params.get("terms");
-            refreshMessageBody();
+            if (params.get("terms")) {
+                searchedTerms = params.get("terms").split(" ");
+                $('messageSearch').value = params.get("terms");
+            }
+            $('showHighlight').checked = params.get("highlight");
+            $('searchFullWords').checked = params.get("fullwords");
         }
+        refreshMessageBody();
     }
 
     readJSON();
@@ -105,6 +119,8 @@
 
         const url = new URL(window.location.href);
         url.searchParams.delete("terms");
+        url.searchParams.delete("highlight");
+        url.searchParams.delete("fullwords");
         let unfilteredTermList = [];
 
         for (let i = 0; i < terms.length; i++) { // Allows searching of multi-word phrases and gets rid of bad terms
@@ -117,7 +133,13 @@
             terms[i] = terms[i].replaceAll("_", " ");
         }
 
-        url.searchParams.append("terms", unfilteredTermList.join(" "));
+        if (terms != false)
+            url.searchParams.append("terms", unfilteredTermList.join(" "));
+        if ($('showHighlight').checked) // Only appends the checkboxes if they're checked
+            url.searchParams.append("highlight", true);
+        if ($('searchFullWords').checked)
+            url.searchParams.append("fullwords", true);
+
         window.history.pushState({}, '', url);
 
         let messages = messageContainer.children;
@@ -192,7 +214,7 @@
                     break;
 
                 if ($("searchFullWords").checked) {
-                    if ((filteredTermIndex != 0 && filteredMessageText.charAt(filteredTermIndex - 1) != " ") || (filteredTermIndex != messageText.length - term.length && filteredMessageText.charAt(filteredTermIndex + term.length) != " ")) {
+                    if ((filteredTermIndex != 0 && filteredMessageText.charAt(filteredTermIndex - 1) != " ") || (filteredTermIndex != filteredMessageText.length - term.length && filteredMessageText.charAt(filteredTermIndex + term.length) != " ")) {
                         searchIndex = filteredTermIndex + term.length;
                         continue;
                     }
