@@ -79,6 +79,7 @@
             newMessage.style.color = "white"
             messageContainer.appendChild(newMessage);
             messageContainer.appendChild(document.createElement('hr'))
+            observer.observe(newMessage);
             totalResults += 1;
         });
 
