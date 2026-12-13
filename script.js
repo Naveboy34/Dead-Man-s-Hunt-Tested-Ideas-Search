@@ -2,8 +2,11 @@
     const $ = id => document.getElementById(id)
     const messageContainer = $('messageContainer');
     let totalResults = 0;
+    let terms = [];
+    let highlightRanges = [];
+    let highlightedMessages = new Set();
 
-    /* function importJSON(file) {
+    /*function importJSON(file) {
         let saferFile = []; // Converts the big file into just the message content for now
 
         const reader = new FileReader();
@@ -21,18 +24,18 @@
                     while (rawText.indexOf("<@") != -1) {
                         start = rawText.indexOf("<@");
                         end = rawText.indexOf(">", start)
-                        rawText = rawText.substr(0, start) + "@User" + rawText.substr(end + 1);
+                        rawText = rawText.substr(0, start) + "@user" + rawText.substr(end + 1);
                     }
 
                     while (rawText.indexOf("<#") != -1) {
                         start = rawText.indexOf("<#");
                         end = rawText.indexOf(">", start)
-                        rawText = rawText.substr(0, start) + "#Channel" + rawText.substr(end + 1);
+                        rawText = rawText.substr(0, start) + "#channel" + rawText.substr(end + 1);
                     }
 
                     // Very light formatting
                     newMessage.textContent = rawText;
-                    newMessage.style.color = "white"
+                    newMessage.style.color = "white";
                     messageContainer.appendChild(newMessage);
                     messageContainer.appendChild(document.createElement('hr'));
                     saferFile.push({ 'content': rawText });
@@ -61,7 +64,7 @@
 
         reader.onerror = () => alert('Unable to read this file');
         reader.readAsText(file);
-    } */
+    }*/
 
 
     async function readJSON() {
@@ -83,46 +86,103 @@
 
     readJSON();
 
-
     function refreshMessageBody() {
         if (messageContainer.childElementCount == 0)
             return
 
         let resultCount = totalResults;
-        let terms = $('messageSearch').value.split(" ").map(e => e.toLowerCase());
+        terms = $('messageSearch').value.split(" ").map(e => e.toLowerCase());
 
         for (let i = 0; i < terms.length; i++) { // Allows searching of multi-word phrases
             terms[i] = terms[i].replaceAll("_", " ");
+            if (terms[i] == false) {
+                terms.splice(i, 1);
+                i--;
+            }
         }
 
         let messages = messageContainer.children;
+        highlightRanges = [];
+        highlightedMessages.clear();
+        CSS.highlights.delete("term-highlight");
+
         if (terms == false) { // Turns everything on if there's nothing in the search box
             for (let i = 0; i < messageContainer.childElementCount; i++)
-                messages[i].style.display = "block";
+                messages[i].style.display = "block"
             $('resultCount').textContent = "Result Count: " + resultCount;
         }
 
         else {
             for (let i = 0; i < messageContainer.childElementCount; i++) {
-                messages[i].style.display = "block";
-                if (messages[i].nodeName != "P") // Ignore the horizontal lines
+                let message = messages[i];
+                message.style.display = "block";
+
+                if (message.nodeName != "P") // Ignore the horizontal lines
                     continue;
+
+                let messageText = message.textContent.toLowerCase();
+
                 for (let j = 0; j < terms.length; j++) {
                     let term = terms[j];
-                    if (!messages[i].textContent.toLowerCase().includes(term)) { // Disable a message if there's any term searched that's not in it
+
+                    if (term.replace(/\s/g, "") == '') // Filter pure spaces out
+                        continue;
+
+                    if (!messageText.includes(term)) { // Disable a message if there's any term searched that's not in it
                         resultCount -= 1;
-                        messages[i].style.display = "none";
+                        message.style.display = "none";
                         if (i > 0)
                             messages[i - 1].style.display = "none"; // Also removes the horizontal line
                         break;
                     }
                 }
             }
+
             $('resultCount').textContent = "Result Count: " + resultCount;
         }
+
+        for (const message of messages) {
+            if (message.nodeName == "P") {
+                observer.unobserve(message);
+                observer.observe(message);
+            }
+        }
+    }
+
+    function highlightTerms(message) {
+        // Highlight all instances of the term in the message
+        let textNode = message.firstChild;
+        for (let i = 0; i < terms.length; i++) {
+            let searchIndex = 0;
+            let term = terms[i];
+
+            while (true) {
+                let termIndex = message.textContent.toLowerCase().indexOf(term, searchIndex);
+                if (termIndex == -1)
+                    break;
+
+                let range = document.createRange();
+                range.setStart(textNode, termIndex);
+                range.setEnd(textNode, termIndex + term.length);
+                highlightRanges.push(range);
+
+                searchIndex = termIndex + term.length;
+            }
+        }
+        highlightedMessages.add(message);
+        let highlight = new Highlight(...highlightRanges);
+        CSS.highlights.set("term-highlight", highlight)
     }
 
     //$('importFile').onchange = e => { importJSON(e.target.files[0]); };
     $('messageSearch').oninput = refreshMessageBody;
+
+    let observer = new IntersectionObserver((entries) => { // Only highlight on-screen messages for performance
+        entries.forEach(entry => {
+            if (entry.isIntersecting && terms != false && !highlightedMessages.has(entry)) {
+                highlightTerms(entry.target);
+            }
+        });
+    });
 
 })(document);
