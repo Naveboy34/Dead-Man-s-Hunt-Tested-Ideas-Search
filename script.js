@@ -84,8 +84,9 @@
         });
 
         $('resultCount').textContent = "Result Count: " + totalResults;
+
         const params = new URLSearchParams(window.location.search)
-        if (params) {
+        if (params != false) {
             searchedTerms = params.get("terms").split(" ");
             $('messageSearch').value = params.get("terms");
             refreshMessageBody();
