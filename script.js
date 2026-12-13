@@ -7,7 +7,7 @@
     let highlightRanges = [];
     let highlightedMessages = new Set();
 
-    function importJSON(file) {
+    /*function importJSON(file) {
         let saferFile = []; // Converts the big file into just the message content for now
 
         const reader = new FileReader();
@@ -66,7 +66,7 @@
 
         reader.onerror = () => alert('Unable to read this file');
         reader.readAsText(file);
-    }
+    }*/
 
     async function readJSON() {
         const response = await fetch('Channel Export.json');
@@ -87,7 +87,7 @@
 
     readJSON();
 
-    /*function refreshMessageBody() {
+    function refreshMessageBody() {
         if (messageContainer.childElementCount == 0)
             return
 
@@ -151,7 +151,7 @@
                 }
             }
         }
-    }*/
+    }
 
     function highlightTerms(message) {
         // Highlight all instances of the term in the message
