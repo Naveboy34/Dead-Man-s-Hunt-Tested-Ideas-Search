@@ -1,72 +1,54 @@
 [
     {
-        "content": "Conditions: frozen powerstone, 4/4 arachne armor, 4/4 arachne equipment, mythic tarantula pet, darkest part of the ggl\nCalled Spider Tamer and purchased a Travel Scroll to Arachne's Santuary then tossed in it into the water, retrieved it and consumed it"
+        "content": "throwing one of each possible dwarven event reward, including with flowstate 3 instead of flowstate 1, inside GGL, Reflecting, Sunken, and Jerry Pond, inside Hot Springs, inside Mount Jerry lava pool, including also throwing the DMJ in with it"
     },
     {
-        "content": "dropped one arachne fragment, a soul string, Luxurious Spool and a griffin feather last (had a good reason trust)"
+        "content": "placing an armor stand inside a mineshaft\nnext to a lapis corpse \nontop of a lapis corpse\n\nwith divan's armor\nwithout divan's armor\n\nperidot 1 mineshaft"
     },
     {
-        "content": "tried throwing in an armor stand and a glacite armor set while invisible"
+        "content": "Tested various things: \n\nCrafting and then throwing items left behind by corpses in mineshafts in together\n- iron pick and titanium pick in separate tests \n- lead \n- backpack\n- book (+ tried book and quill but it isn't craftable so I threw a feather and ink sac with it)\n\nCrafting and then throwing various other items separately:\n- skeleton minion\n- skeleton hat\n- combat sack \n- backpack all the way through greater backpack\n- beastmaster crest\n- revenant viscera\n- aspect of the Jerry\n- spirit boots and thorn fragment -> then crafted upgraded spirit boots\n- precursor apparatus (will try drone when its done forging)\n- traded for dead bush + tried dead plant\n\nOther:\n- every single base Arachne drop all at once while wearing Arachne set with mythic tara pet equipped, and then everything again but also threw armor and pet in the lake\n- various skulls at one (emperor skull, Hallowed skull, skeleton helmet)\n- an assortment of flowers all at once\n- every previous solution - DMC while ensuring the previous conditions were met\n- kaleidoscopic mineral (reforge stone dropped by treasure hoarders which are also found with huntraps in the lake) as well as a test with it + treasurite (might try again with a shard as well)\n- enchanted wet sponge + water bucket\n\n\nI also tried a lot of these from the fairy soul cave just bc I thought it was interesting. Most of these were done by crafting under the water and then throwing the items, but some I tested doing from above as well"
     },
     {
-        "content": "Crafted corrupt soil underwater and dropped it + tried dropping it from the surface, no armor/equipment, no pet active"
+        "content": "Redid this set of tests and added some new conditions. These tests were done on alpha since my internet is fairly unstable rn and I don't want to lose my pendant lol\n\nUniversal conditions: invisible, no equipment, Frozen power, in range of a Will-O-Wisp, HOTM tree with Gifts of the Departed, Dead Man's Chest, and Vanguard Seeker unlocked/maxed, night vision effect disabled, Night Vision Charm removed from accessory bag, holding a Skeleton Key\n\nArmor conditions: no armor, 1/4 Dead Man's Chestplate, 4/4 Glacite, 4/4 Jaded Divan, 4/4 Renowned Sorrow\n\nPet conditions: legendary Glacite Golem, legendary Spirit, Droplet Wisp (uncommon), Frost Wisp (rare), Subzero Wisp (legendary)\n\nLake conditions: glacite fully cleared, glacite fully covering lake \n\nPositional conditions: standing on small glacite spike overlooking lake (when fully cleared), standing on the bottom of the lake at 5, 117, 393, looking straight up (when completely covered)\n\nItems dropped: 1 Pendant of Divan, 1 Caged Wisp, 1 Everburning Flame\n\n*Note: items were dropped in the order listed\n*Note 2: reason for why I was at specific coords when standing at the bottom of the lake https://discord.com/channels/996884296860172469/1557053759740448909/1581861418788061395\n\nYeah idk why I thought the pendant could actually be the solution lmao, this was probably my dumbest set of tests so far"
     },
     {
-        "content": "threw in hecatomb 1, wearing divans + titanium eq, no pet"
+        "content": "tried left clicking dead man journal entries in this order at ggl\n\n1 → 2 → 3 → 4 → 4 → 4 → 5"
     },
     {
-        "content": "I took a rough look at the HTML of the update blog post that introduced the hunt (because of <body> being a tag), found nothing\n-# yeah I know this was far fetched lmao"
+        "content": "Tested throwing dark queen's soul in a similar manner to riddle 4 solution in the glacite lake and jerry workshop ponds"
     },
     {
-        "content": "What about spawning Arachne keepers with a summoning  ring in the lake (when Arachne dies the body disappears but the Arachne keepers are left behind)"
+        "content": "Tested throwing fossils into all three ponds on jerry workshop"
     },
     {
-        "content": "Only use this channel to post tested ideas please leave discussions/questions in #channel  or #channel"
+        "content": "tested fishing an Abyssal Lanternfish Shard and throwing it into the lake\nsetup - 3/4 magma lord, 1/4 spirit mask, precursor drone pet with perks Contraband and Mining off camera"
     },
     {
-        "content": "I’m discussing"
+        "content": "tested the secret 1 portion, tried drinking it, making it splash and throwing it in. also tried to throw it at scorpious and his lawyer (didnt try non splash potions on scorpious & lawyer)"
     },
     {
-        "content": "Do that in #channel or #channel\nMessages in this channel should only be already tested ideas"
+        "content": "Tested a number of things with Chicken hat and Frozen chicken"
     },
     {
-        "content": "tried soul fragment with a griffen feather, soulflow with a griffen feather, raw soulflow with a griffen feather."
+        "content": "tried\n - 12 Enchanted Dark Oak Logs\n - 6 Enchanted Spider Eyes\n - 48 Soul String arriving last\n - All three ingredients present in the Lake\n(the crafting recipe for spider queen's stinger, this one fit the riddle *near* perfectly btw )\n-# tried crafting it as well"
     },
     {
-        "content": "Wearing full divans with pendant did not work when submerging myself, nor did saying \"Divan\" separately typing \"D-I-V-A-N\" in multiple chat messages"
+        "content": "Tried combinations of Ananke Feather, Ananke Shard and Griffin Feather\n\nGeneral conditions: Armor of Divan, 3/4 Titanium Equipment, Dwarven Handwarmer,  Glacite Golem\n\nTested all combinations of 1 Ananke Feather, 1 Ananke Shard and 1 Griffin Feather with and without 3 and 4 Arachnes Callings thrown individually into the lake beforehand\n\nTested the combinations with Ananke Feather or Shard at the end while being (hopefully) 50+ blocks away when the last item is hitting the lake as well"
     },
     {
-        "content": "very large stretch but tried submerging myself in the lake, letting it freeze over again, and then saying \"Icarus\"/\"Icare\" in chat"
+        "content": "said \"Mines of Divan\" in chat, in the center while submerged"
     },
     {
-        "content": "Tried bridge egg with no conditions (very obscure item)"
+        "content": "tried throwing in and using a prismapump"
     },
     {
-        "content": "Tried clicking on head by the kings underneath lava with pendant of divan, right clicking with it, typing DIVAN, PENDANT, and PICTURE while holding it in front of head"
+        "content": "tried crafting a braided griffin feather and a golden fleece, then throwing them in while submerged with frozen powerstone and no pet or equipment or armor at the center"
     },
     {
-        "content": "threw white spiral rune 1,2,3 in the lake while invisible without armor/eq/pet , seperate and together"
+        "content": "tried a few *unique ideas*\n\n- cauldron - put 8 iron ingots in the crafting grid to preview an iron chestplate, then removed the exact middle ingot without taking the chestplate. took the cauldron from the new preview, then dropped the empty cauldron in the lake\n- book and quill ingredients - dropped 1 regular book, then 1 ink sac, then 1 regular feather while the book and ink sac were still in the water.\n- glacite amalgamation ingredients - dropped 4 each of fine aquamarine, citrine, onyx and peridot, then added 256 enchanted glacite while the gems were still there\n- feather artifact - dropped 1 feather artifact at the r2 center and was 50+ blocks away when it hit the water."
     },
     {
-        "content": "I tried throwing the gold golem pet"
-    },
-    {
-        "content": "Didn't throw in center of lake but Melodie's boots did not work being just thrown into lake."
-    },
-    {
-        "content": "Tried some tests with the Pendant of Divan (yes I'm being serious) bc it fits the riddle fairly well if you think about it. The Shattered Locket is what remains from a Vanguard corpse, the pendant is assembled in the forge, and it has a bonus called 'Legacy', which could remain when something is gone\n\nUniversal conditions: invisible, no equipment, Frozen power, in range of a Will-O-Wisp\n\nTest 1: interacting with various NPCs in the Dwarven Mines, Dwarven Basecamp, Spider's Den, and Mushroom Desert while holding the Pendant of Divan to see if I could find hidden dialogue \n\nArmor conditions: no armor, 1/4 Dead Man's Chestplate, 4/4 Glacite, 4/4 Jaded Divan, 4/4 Renowned Sorrow\n\nPet conditions: legendary Glacite Golem, legendary Spirit, Droplet Wisp (uncommon), Frost Wisp (rare), Subzero Wisp (legendary)\n\nHeld item conditions: Pendant of Divan \n\nNPCs interacted with: \nDwarven Mines: Great Ice Wall Ticketmaster, Bednom, Brynmor, Gimley, Hornum, Sargwyn, Tarwen, Lumina, Fragilis, the current Dwarven King, Queen Mismyla, Dalbrek, Fred \nBasecamp: Basecamp Ticketmaster, Dulin, Cold Enjoyer, Scout Plinius, Dr. Stone, Grandpa Wolf (Scardius' dialogue is too long sorry)\nSpider's Den: Grandma Wolf, Archaeologist\nMushroom Desert: Treasure Hunter\n\n1/2"
-    },
-    {
-        "content": "my fault i thought this was discussion"
-    },
-    {
-        "content": "dang"
-    },
-    {
-        "content": "Test 2: dropping the Pendant of Divan into the lake. Also included the Caged Wisp/Everburning Flame since wisps are described as loyal companions to the dwarves\n\nArmor conditions: no armor, 1/4 Dead Man's Chestplate, 4/4 Glacite, 4/4 Jaded Divan, 4/4 Renowned Sorrow\n\nPet conditions: legendary Glacite Golem, legendary Spirit, Droplet Wisp (uncommon), Frost Wisp (rare), Subzero Wisp (legendary)\n\nLake conditions: glacite fully cleared, glacite fully covering lake \n\nPositional conditions: standing on small glacite spike overlooking lake (when fully cleared), standing on the bottom of the lake at 5, 117, 393, looking up (when completely covered)\n\nEffect conditions: night vision disabled (only tested when standing on the bottom of the lake, forgot to disable it when doing tests with the lake fully clear)\n\nItems dropped: 1 Pendant of Divan, 1 Caged Wisp, 1 Everburning Flame\n\n*Note: items were dropped in the order listed\n*Note 2: reason for why I was at specific coords when standing at the bottom of the lake https://discord.com/channels/996884296860172469/1557053759740448909/1581861418788061395\n\n2/2"
-    },
-    {
-        "content": "Tested giving Fossil Muncher specified fossil for the day, buying a suspicious scrap with the essence he provides and throwing suspicious scrap into lake. Furthermore, attempted to throw in the rest of the remaining fossils into the lake after having given the muncher his fossil for the day. Attempted to craft something out of the remaining fossils, and adding the suspicious scrap however I did not exhaust all possible recipes."
+        "content": "tested fishing up a carrot king from the lake, made him jump in and threw a rabbit hat, enchanted rabbit hide and enchanted rabbit foot"
     },
     {
         "content": "Tried all of the previous solutions inside of 4 bodies of water in Jerry's Workshop\n\nUniversal conditions: frozen powerstone\nArmor Conditions: 1/4 dmc\nEquipment Conditions: None\nPet Conditions: glacite golem\nLocations: Jerry Pond, Reflective Pond, Sunken Jerry Pond, and a random water area inside of the Hot Springs\nItems thrown: Dead Man's Journal, Dead Man's Chestplate, Enchanted Packed Ice, Feather Talisman (did best to get 50 blocks away for all except hot springs), 3x Arachne Calling (~1 second gap between), 3x Arachne Calling + Griffin Feather"
@@ -78,12 +60,6 @@
         "content": "Test 2: dropping the Pendant of Divan into the lake. Also included the Caged Wisp/Everburning Flame since wisps are described as loyal companions to the dwarves\n\nArmor conditions: no armor, 1/4 Dead Man's Chestplate, 4/4 Glacite, 4/4 Jaded Divan, 4/4 Renowned Sorrow\n\nPet conditions: legendary Glacite Golem, legendary Spirit, Droplet Wisp (uncommon), Frost Wisp (rare), Subzero Wisp (legendary)\n\nLake conditions: glacite fully cleared, glacite fully covering lake \n\nPositional conditions: standing on small glacite spike overlooking lake (when fully cleared), standing on the bottom of the lake at 5, 117, 393, looking up (when completely covered)\n\nEffect conditions: night vision disabled (only tested when standing on the bottom of the lake, forgot to disable it when doing tests with the lake fully clear)\n\nItems dropped: 1 Pendant of Divan, 1 Caged Wisp, 1 Everburning Flame\n\n*Note: items were dropped in the order listed\n*Note 2: reason for why I was at specific coords when standing at the bottom of the lake https://discord.com/channels/996884296860172469/1557053759740448909/1581861418788061395\n\n2/2"
     },
     {
-        "content": "dang"
-    },
-    {
-        "content": "my fault i thought this was discussion"
-    },
-    {
         "content": "Tried some tests with the Pendant of Divan (yes I'm being serious) bc it fits the riddle fairly well if you think about it. The Shattered Locket is what remains from a Vanguard corpse, the pendant is assembled in the forge, and it has a bonus called 'Legacy', which could remain when something is gone\n\nUniversal conditions: invisible, no equipment, Frozen power, in range of a Will-O-Wisp\n\nTest 1: interacting with various NPCs in the Dwarven Mines, Dwarven Basecamp, Spider's Den, and Mushroom Desert while holding the Pendant of Divan to see if I could find hidden dialogue \n\nArmor conditions: no armor, 1/4 Dead Man's Chestplate, 4/4 Glacite, 4/4 Jaded Divan, 4/4 Renowned Sorrow\n\nPet conditions: legendary Glacite Golem, legendary Spirit, Droplet Wisp (uncommon), Frost Wisp (rare), Subzero Wisp (legendary)\n\nHeld item conditions: Pendant of Divan \n\nNPCs interacted with: \nDwarven Mines: Great Ice Wall Ticketmaster, Bednom, Brynmor, Gimley, Hornum, Sargwyn, Tarwen, Lumina, Fragilis, the current Dwarven King, Queen Mismyla, Dalbrek, Fred \nBasecamp: Basecamp Ticketmaster, Dulin, Cold Enjoyer, Scout Plinius, Dr. Stone, Grandpa Wolf (Scardius' dialogue is too long sorry)\nSpider's Den: Grandma Wolf, Archaeologist\nMushroom Desert: Treasure Hunter\n\n1/2"
     },
     {
@@ -109,15 +85,6 @@
     },
     {
         "content": "tried soul fragment with a griffen feather, soulflow with a griffen feather, raw soulflow with a griffen feather."
-    },
-    {
-        "content": "Do that in #channel or #channel\nMessages in this channel should only be already tested ideas"
-    },
-    {
-        "content": "I’m discussing"
-    },
-    {
-        "content": "Only use this channel to post tested ideas please leave discussions/questions in #channel  or #channel"
     },
     {
         "content": "What about spawning Arachne keepers with a summoning  ring in the lake (when Arachne dies the body disappears but the Arachne keepers are left behind)"
